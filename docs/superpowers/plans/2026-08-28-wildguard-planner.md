@@ -17,7 +17,7 @@
 - [x] Build the interactive planner, methodology page, API error states and responsive presentation.
 - [x] Add equation-level, budget, determinism, API, frontend helper and documentation tests.
 - [x] Document every paper-to-code mapping, every reconstruction assumption and all unreproducible reported claims.
-- [ ] Run the final release verification, commit, create the public GitHub repository and push.
+- [x] Run the final release verification, commit, create the public GitHub repository and push.
 
 ## Release commands
 
