@@ -1,0 +1,26 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: python -m pip install -r services/optimizer/requirements-dev.txt
+      - run: python -m pytest services/optimizer/tests -q
+      - run: pnpm --filter web test
+      - run: pnpm --filter web lint
+      - run: pnpm --filter web build

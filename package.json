@@ -1,0 +1,10 @@
+{
+  "name": "wildguard-planner",
+  "private": true,
+  "packageManager": "pnpm@11.19.0",
+  "scripts": {
+    "test": "pnpm --filter web test",
+    "lint": "pnpm --filter web lint",
+    "build": "pnpm --filter web build"
+  }
+}
